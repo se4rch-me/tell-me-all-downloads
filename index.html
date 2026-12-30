@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Tell Me All para Android</title>
+<style>
+* {box-sizing:border-box}
+body {margin:0; min-height:100vh; color:#f7faff; background:radial-gradient(ellipse at 50% -10%,#193968,transparent 62%),#070b17; font:16px/1.5 system-ui,sans-serif}
+main {max-width:440px;margin:auto;padding:clamp(22px,7vh,66px) 24px 30px}
+header {display:flex;align-items:center;gap:14px;font-size:20px;font-weight:650}
+img {width:60px;height:60px;border-radius:16px}
+h1 {font-size:clamp(32px,9vw,42px);line-height:1.08;letter-spacing:-1.5px;margin:32px 0 14px}
+p {color:#bac9e0;margin:0 0 22px}
+a {display:block;text-align:center;padding:15px 8px;font-weight:700;border-radius:15px;background:#67edce;color:#042925;text-decoration:none}
+a:focus-visible {outline:3px solid white;outline-offset:4px}
+#open {background:#142742;color:#e0edff;border:1px solid #42618a}
+#target {margin:14px 0 18px;padding:12px 14px;border-radius:12px;background:#0e1d34;border:1px solid #2b4469;color:#cfe2ff;font-size:14px;text-align:center}
+small {display:block;color:#afc2dd;text-align:center;margin:9px 0 25px}
+section {border-top:1px solid #2a3c57;padding-top:22px;margin-top:26px}
+h2 {font-size:18px;margin:0 0 9px}
+section p {font-size:15px}
+[hidden]{display:none}
+</style>
+<main>
+<header><img src="TellMeAllLogo.png" alt="Tell Me All">Tell Me All</header>
+<h1>Conecta tu Android al Mac</h1>
+<p>Instala Tell Me All para realizar diagnósticos de hardware y enviar los resultados automáticamente al equipo que muestra el QR.</p>
+<a id="download" href="https://github.com/se4rch-me/tell-me-all-downloads/releases/latest/download/TellMeAll.apk">Descargar Tell Me All</a>
+<small>Android 8 o posterior · Versión 2.0.8 · Descarga oficial HTTPS</small>
+<div id="target" hidden></div>
+<a id="open" hidden>Abrir y vincular</a>
+<section>
+<h2>Después de descargar</h2>
+<p>Abre el archivo <strong>TellMeAll.apk</strong> y confirma la instalación. Conéctate a la misma red Wi‑Fi del Mac, vuelve a esta página y toca <strong>Abrir y vincular</strong>.</p>
+<p id="hint">También puedes abrir Tell Me All y escanear este mismo QR desde el botón <strong>QR</strong> de la aplicación. Si la invitación caducó, genera otro código en el Mac.</p>
+</section>
+</main>
+<script>
+function isPrivateIPv4(ip) {
+  if (!ip) return false
+  const parts = ip.split('.')
+  if (parts.length !== 4) return false
+  const nums = []
+  for (const p of parts) {
+    if (!/^(0|[1-9][0-9]{0,2})$/.test(p)) return false
+    const n = Number(p)
+    if (n < 0 || n > 255) return false
+    nums.push(n)
+  }
+  return nums[0] === 10 || (nums[0] === 172 && nums[1] >= 16 && nums[1] <= 31) || (nums[0] === 192 && nums[1] === 168)
+}
+
+const storageKey = 'tma_pair_github'
+const raw = location.hash.slice(1) || sessionStorage.getItem(storageKey) || ''
+const params = new URLSearchParams(raw)
+const ip = params.get('ip') || ''
+const port = params.get('port') || ''
+const key = params.get('key') || ''
+const token = params.get('token') || ''
+const link = document.getElementById('open')
+const target = document.getElementById('target')
+
+if (isPrivateIPv4(ip) && port === '48137' &&
+    /^[A-Z0-9]{16}$/.test(key) && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(token)) {
+  const pairing = new URLSearchParams({v:'1', ip, port:'48137', key, token: token.toLowerCase()})
+  sessionStorage.setItem(storageKey, pairing.toString())
+  link.href = 'intent://pair?' + pairing + '#Intent;scheme=tellmeall;package=com.tellmeall.android;end'
+  link.hidden = false
+  target.textContent = 'Mac en red local listo para vincular: ' + ip
+  target.hidden = false
+  if (location.hash) history.replaceState(null, '', location.pathname)
+}
+</script>
+</html>
