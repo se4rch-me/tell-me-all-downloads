@@ -1,75 +1,264 @@
 <!doctype html>
 <html lang="es">
+<head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
-<title>Tell Me All para Android</title>
+<meta name="color-scheme" content="dark">
+<title>Descargas · Tell Me All</title>
 <style>
-* {box-sizing:border-box}
-body {margin:0; min-height:100vh; color:#f7faff; background:radial-gradient(ellipse at 50% -10%,#193968,transparent 62%),#070b17; font:16px/1.5 system-ui,sans-serif}
-main {max-width:440px;margin:auto;padding:clamp(22px,7vh,66px) 24px 30px}
-header {display:flex;align-items:center;gap:14px;font-size:20px;font-weight:650}
-img {width:60px;height:60px;border-radius:16px}
-h1 {font-size:clamp(32px,9vw,42px);line-height:1.08;letter-spacing:-1.5px;margin:32px 0 14px}
-p {color:#bac9e0;margin:0 0 22px}
-a {display:block;text-align:center;padding:15px 8px;font-weight:700;border-radius:15px;background:#67edce;color:#042925;text-decoration:none}
-a:focus-visible {outline:3px solid white;outline-offset:4px}
-#open {background:#142742;color:#e0edff;border:1px solid #42618a}
-#target {margin:14px 0 18px;padding:12px 14px;border-radius:12px;background:#0e1d34;border:1px solid #2b4469;color:#cfe2ff;font-size:14px;text-align:center}
-small {display:block;color:#afc2dd;text-align:center;margin:9px 0 25px}
-section {border-top:1px solid #2a3c57;padding-top:22px;margin-top:26px}
-h2 {font-size:18px;margin:0 0 9px}
-section p {font-size:15px}
-[hidden]{display:none}
+*{box-sizing:border-box}
+:root{--ink:#f5f8ff;--muted:#a9bcd1;--dim:#91a6bf;--cyan:#64d6ff;--line:#24354a;--panel:#101924}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -110px,#13314b 0,transparent 58%),#070d15;color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{width:min(100%,524px);margin:auto;padding:clamp(24px,7vh,74px) 21px 44px}
+header,.brand,.row,.icon,.group,.cta,.note{display:flex;align-items:center}
+header,.row{justify-content:space-between}
+header{padding:0 0 23px;border-bottom:1px solid var(--line)}
+.brand{gap:12px;font-size:21px;font-weight:650;letter-spacing:-.65px}
+.brand img{width:44px;height:44px;border-radius:11px}
+.label{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);font-weight:600}
+h1,h2,p{margin:0}
+h1{font-size:clamp(28px,7vw,40px);line-height:1.12;letter-spacing:-.04em;font-weight:650;margin:26px 0 10px;text-wrap:balance}
+h2{font-size:17px;line-height:1.3;letter-spacing:-.02em;margin-bottom:6px}
+p{color:var(--muted);text-wrap:pretty}
+a,button{font:inherit;color:var(--cyan);cursor:pointer}
+a{text-underline-offset:3px}
+button{border:0}
+a:focus-visible,button:focus-visible{outline:3px solid #daf6ff;outline-offset:4px}
+ul{list-style:none;margin:23px 0 0;padding:0}
+li+li{margin-top:10px}
+.row,.card{background:linear-gradient(120deg,#132030,#101924);border:1px solid var(--line);border-radius:17px}
+.row{min-height:88px;text-decoration:none;padding:14px 18px 14px 14px;gap:12px;color:var(--ink);transition:border-color .18s,background .18s}
+.row:hover{border-color:#407a9e;background:#17293a}
+.row .info{flex:1}
+strong,small{display:block}
+strong{font-weight:620;font-size:17px;letter-spacing:-.02em}
+small{font-size:13px;color:var(--muted);line-height:1.45}
+.icon{color:var(--cyan);width:46px;height:46px;justify-content:center;flex-shrink:0;background:#142e43;border-radius:13px}
+svg{height:23px;width:23px;stroke:currentColor;fill:none;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.row>svg{width:17px;color:var(--dim)}
+.card{padding:20px;margin:21px 0}
+.group{gap:13px}
+.group strong{font-size:18px}
+.group small{margin-top:2px}
+.cta{width:100%;gap:9px;justify-content:center;min-height:49px;background:linear-gradient(105deg,#74ddff,#3bb3f8);color:#032135;border:1px solid #81e0ff5c;border-radius:11px;text-decoration:none;font-weight:640;padding:11px 8px;font-size:16px;margin-top:18px;transition:filter .15s}
+.cta:hover{filter:brightness(1.09)}
+.cta svg{width:20px;height:20px;stroke-width:2}
+.secondary{background:#18293a;border-color:#31495f;color:#def4ff;margin-top:12px}
+.note{color:var(--muted);font-size:14px;gap:8px;margin:15px 0 0;align-items:flex-start}
+.note svg{color:var(--cyan);width:16px;height:16px;margin-top:3px}
+.instructions,.pair{margin-top:24px}
+.instructions p,.pair p{font-size:15px}
+.pair{border-top:1px solid var(--line);padding-top:20px}
+#status{color:#69e2b8;font-size:14px;margin-top:8px}
+#manual{font-family:ui-monospace,monospace;display:block;resize:none;border:1px solid var(--line);border-radius:8px;padding:9px;background:#0b121b;color:var(--ink);width:100%;margin-top:10px}
+#change{font-size:14px;display:inline-block;margin-top:24px}
+#error{margin-top:18px;color:#ffc97a}
+[hidden]{display:none!important}
+@media (max-width:380px){main{padding:24px 16px}.card{padding:16px}.brand{font-size:19px}.label{font-size:10px}.cta{font-size:15px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute;width:0;height:0" aria-hidden="true">
+<symbol id="phone" viewBox="0 0 24 24"><rect x="5.5" y="2" width="13" height="20" rx="3"/><path d="M11 5h2m-3 14h4"/></symbol>
+<symbol id="pc" viewBox="0 0 24 24"><rect x="2" y="3.5" width="20" height="14" rx="2"/><path d="M8 21h8m-4-3v3M2 14h20"/></symbol>
+<symbol id="mac" viewBox="0 0 24 24"><path d="M12 18H1l2-3V5a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v2M3 15h9"/><rect x="15" y="9" width="7" height="12" rx="1.6"/><path d="M18 18.5h1"/></symbol>
+<symbol id="next" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></symbol>
+<symbol id="lock" viewBox="0 0 24 24"><rect x="4.5" y="10" width="15" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></symbol>
+</svg>
 <main>
-<header><img src="TellMeAllLogo.png" alt="Tell Me All">Tell Me All</header>
-<h1>Conecta tu Android al Mac</h1>
-<p>Instala Tell Me All para realizar diagnósticos de hardware y enviar los resultados automáticamente al equipo que muestra el QR.</p>
-<a id="download" href="https://github.com/se4rch-me/tell-me-all-downloads/releases/latest/download/TellMeAll.apk">Descargar Tell Me All</a>
-<small>Android 8 o posterior · Versión 2.0.13 · Descarga oficial HTTPS</small>
-<div id="target" hidden></div>
-<a id="open" hidden>Abrir y vincular</a>
-<section>
-<h2>Después de descargar</h2>
-<p>Abre el archivo <strong>TellMeAll.apk</strong> y confirma la instalación. Conéctate a la misma red Wi‑Fi del Mac, vuelve a esta página y toca <strong>Abrir y vincular</strong>.</p>
-<p id="hint">También puedes abrir Tell Me All y escanear este mismo QR desde el botón <strong>QR</strong> de la aplicación. Si la invitación caducó, genera otro código en el Mac.</p>
-</section>
+  <header><div class="brand"><img src="TellMeAllLogo.png" alt="">Tell Me All</div><span class="label">Descargas</span></header>
+  <h1 id="title">Elige tu aplicación</h1>
+  <p id="description">Selecciona el equipo donde vas a instalar la aplicación de diagnóstico.</p>
+  <p id="error" role="alert" hidden></p>
+  <ul id="choices" hidden></ul>
+  <div id="product" hidden>
+    <div class="card">
+      <div class="group">
+        <span class="icon"><svg aria-hidden="true"><use id="device"></use></svg></span>
+        <div><strong id="system"></strong><small id="package"></small></div>
+      </div>
+      <div class="note" id="private" hidden>
+        <svg aria-hidden="true"><use href="#lock"></use></svg>
+        <span>Descarga privada. <a id="login" target="_blank" rel="noopener noreferrer">Inicia sesión en GitHub</a> con una cuenta autorizada antes de descargar.</span>
+      </div>
+      <a id="download" class="cta" rel="noreferrer"><svg aria-hidden="true"><use href="#arrow"></use></svg><span id="action"></span></a>
+    </div>
+    <section class="instructions">
+      <h2>Después de descargar</h2>
+      <p id="steps"></p>
+    </section>
+    <section id="pair" class="pair" hidden>
+      <h2>Vincular a Central</h2>
+      <p id="target"></p>
+      <a id="open" class="cta secondary" hidden>Abrir y vincular</a>
+      <button id="copy" class="cta secondary" hidden>Copiar vinculación</button>
+      <p role="status" id="status"></p>
+      <textarea id="manual" aria-label="Enlace de vinculación privado" readonly hidden rows="3"></textarea>
+    </section>
+    <a id="change" hidden>Elegir otra aplicación</a>
+  </div>
+  <noscript><p>Activa JavaScript para seleccionar el instalador.</p></noscript>
 </main>
 <script>
+'use strict'
+const catalog = new Map([
+  ['android', {title:'Tell Me All para Android', icon:'phone', system:'Android 8 o posterior',
+    file:'TellMeAll.apk', format:'APK', folder:'Android', repo:'tell-me-all-downloads',
+    summary:'Instala la aplicación en el teléfono o la tableta que vas a revisar.',
+    steps:'Abre TellMeAll.apk en Android y confirma la instalación. Para vincular el equipo, usa el botón QR de la aplicación.'}],
+  ['windows', {title:'Tell Me All para Windows', icon:'pc', system:'Windows 10 y 11 · x64',
+    file:'Tell-Me-All-2.0-Windows-x64.zip', format:'ZIP', folder:'Windows', repo:'tell-me-all-windows',
+    summary:'Revisa el hardware del PC, registra las pruebas y envía el informe a Central.',
+    steps:'Extrae el ZIP en una carpeta del PC y abre Tell-Me-All-2.0.exe. Para vincularlo, pulsa Central en la aplicación.'}],
+  ['iphone', {title:'Pulso iPhone', icon:'mac', system:'macOS 13 o posterior',
+    file:'Pulso-iPhone.dmg', format:'DMG', folder:'Pulso-iPhone', repo:'pulso-iphone',
+    summary:'Instala Pulso en el Mac y conecta el iPhone por USB para revisarlo.',
+    steps:'Abre el DMG en el Mac y arrastra Pulso iPhone a Aplicaciones. Conecta el iPhone, desbloquéalo y confirma la confianza en el Mac.'}]
+])
+const el = id => document.getElementById(id)
+const offline = location.protocol === 'file:'
+const wifi = location.protocol === 'http:' && location.port === '48139'
+const web = !offline && !wifi
+
 function isPrivateIPv4(ip) {
-  if (!ip) return false
-  const parts = ip.split('.')
-  if (parts.length !== 4) return false
-  const nums = []
-  for (const p of parts) {
-    if (!/^(0|[1-9][0-9]{0,2})$/.test(p)) return false
-    const n = Number(p)
-    if (n < 0 || n > 255) return false
-    nums.push(n)
+  const fields = ip.split('.')
+  if (fields.length !== 4 || fields.some(p => !/^(0|[1-9][0-9]{0,2})$/.test(p) || Number(p) > 255)) return false
+  const [a, b] = fields.map(Number)
+  return a === 10 || (a === 172 && b >= 16 && b <= 31) || (a === 192 && b === 168)
+}
+
+function parseInvitation(raw) {
+  const fields = new URLSearchParams(raw)
+  const names = ['v','ip','port','key','token']
+  if (Array.from(fields).length !== names.length || !names.every(k => fields.getAll(k).length === 1)) return null
+  const ip = fields.get('ip'), key = fields.get('key'), token = fields.get('token')
+  if (fields.get('v') !== '1' || fields.get('port') !== '48137' || !isPrivateIPv4(ip) ||
+      (wifi && ip !== location.hostname) || !/^[A-Z0-9]{16}$/.test(key) ||
+      !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(token)) return null
+  return {ip, query:new URLSearchParams({v:'1',ip,port:'48137',key,token:token.toLowerCase()}).toString()}
+}
+
+// Only an existing invitation in this history entry may be restored. A download-only link never inherits one.
+function invitationFor(app) {
+  const storage = 'tma_invite_' + location.pathname + '_' + app
+  const raw = location.hash.slice(1)
+  if (offline) return null
+  if (raw && raw !== 'vincular') {
+    const pair = parseInvitation(raw)
+    try {
+      history.replaceState(pair ? {tma:app} : null, '', location.pathname + location.search + (pair ? '#vincular' : ''))
+      sessionStorage.removeItem(storage)
+      if (pair) sessionStorage.setItem(storage, JSON.stringify({value:pair.query, until:Date.now()+300000}))
+    } catch (_) {}
+    return pair
   }
-  return nums[0] === 10 || (nums[0] === 172 && nums[1] >= 16 && nums[1] <= 31) || (nums[0] === 192 && nums[1] === 168)
+  if (raw === 'vincular' && history.state && history.state.tma === app) {
+    try {
+      const cached = JSON.parse(sessionStorage.getItem(storage))
+      if (cached && cached.until > Date.now()) return parseInvitation(cached.value)
+      sessionStorage.removeItem(storage)
+    } catch (_) {}
+  }
+  return null
 }
 
-const storageKey = 'tma_pair_github'
-const raw = location.hash.slice(1) || sessionStorage.getItem(storageKey) || ''
-const params = new URLSearchParams(raw)
-const ip = params.get('ip') || ''
-const port = params.get('port') || ''
-const key = params.get('key') || ''
-const token = params.get('token') || ''
-const link = document.getElementById('open')
-const target = document.getElementById('target')
-
-if (isPrivateIPv4(ip) && port === '48137' &&
-    /^[A-Z0-9]{16}$/.test(key) && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(token)) {
-  const pairing = new URLSearchParams({v:'1', ip, port:'48137', key, token: token.toLowerCase()})
-  sessionStorage.setItem(storageKey, pairing.toString())
-  link.href = 'intent://pair?' + pairing + '#Intent;scheme=tellmeall;package=com.tellmeall.android;end'
-  link.hidden = false
-  target.textContent = 'Mac en red local listo para vincular: ' + ip
-  target.hidden = false
-  if (location.hash) history.replaceState(null, '', location.pathname)
+function showPair(app, pair) {
+  el('pair').hidden = false
+  el('target').textContent = 'Comprueba que ' + pair.ip + ' corresponde a tu Mac y usa la misma red. Si el código caducó, genera otro en Central.'
+  if (app === 'android') {
+    el('open').href = 'intent://pair?' + pair.query + '#Intent;scheme=tellmeall;package=com.tellmeall.android;end'
+    el('open').hidden = false
+    return
+  }
+  el('copy').hidden = false
+  el('copy').onclick = async () => {
+    const uri = 'tellmeall://pair?' + pair.query
+    try {
+      await navigator.clipboard.writeText(uri)
+    } catch (_) {
+      const manual = el('manual')
+      manual.value = uri
+      manual.hidden = false
+      manual.focus()
+      manual.select()
+      let ok = false
+      try { ok = document.execCommand('copy') } catch (_) {}
+      if (!ok) {
+        el('status').textContent = 'Copia el enlace seleccionado y pégalo en Central dentro de la aplicación. Contiene una clave privada.'
+        return
+      }
+      manual.hidden = true
+      manual.value = ''
+    }
+    el('status').textContent = 'Vinculación copiada. Pega el enlace en Central dentro de la aplicación.'
+  }
 }
+
+function chooser(message) {
+  if (message) {
+    el('error').textContent = message
+    el('error').hidden = false
+  }
+  if (wifi) return
+  const list = el('choices')
+  for (const [id, app] of catalog) {
+    const row = document.createElement('li')
+    row.innerHTML = '<a class="row"><span class="icon"><svg aria-hidden="true"><use></use></svg></span><div class="info"><strong></strong><small></small></div><svg aria-hidden="true"><use href="#next"></use></svg></a>'
+    row.querySelector('use').setAttribute('href', '#' + app.icon)
+    row.querySelector('a').href = '?app=' + id
+    row.querySelector('strong').textContent = app.title
+    row.querySelector('small').textContent = app.system + ' · ' + app.format
+    list.appendChild(row)
+  }
+  list.hidden = false
+}
+
+function start() {
+  // Old Android QR codes have a pairing fragment and no query. Bare links show the chooser.
+  const query = new URLSearchParams(location.search)
+  const legacy = !location.search && (wifi || parseInvitation(location.hash.slice(1)) || (location.hash === '#vincular' && history.state && history.state.tma === 'android'))
+  if (!location.search && !legacy) return chooser()
+  const id = legacy ? 'android' : query.get('app')
+  if (!legacy && (Array.from(query).length !== 1 || !catalog.has(id))) {
+    return chooser('El enlace no identifica una aplicación válida. Elige una opción para continuar.')
+  }
+  const app = catalog.get(id)
+  const pair = invitationFor(id)
+  const repo = 'https://github.com/se4rch-me/' + app.repo
+  const link = el('download')
+  // All destinations come from the fixed catalog. Never forward a search string or pairing fragment.
+  if (wifi) link.href = 'download?app=' + id
+  else if (offline) link.href = app.folder + '/' + app.file
+  else link.href = repo + '/releases/latest/download/' + app.file
+  if (!web) link.download = app.file
+  el('device').setAttribute('href', '#' + app.icon)
+  el('title').textContent = app.title
+  document.title = app.title + ' · Descarga'
+  el('description').textContent = app.summary
+  el('system').textContent = app.system
+  el('package').textContent = app.format + ' · ' + (wifi ? 'Wi-Fi local' : offline ? 'Archivo local' : 'GitHub') +
+    (id === 'iphone' ? ' · Intel y Apple Silicon' : '')
+  el('action').textContent = 'Descargar ' + app.format
+  el('steps').textContent = app.steps
+  if (web && id !== 'android') {
+    el('private').hidden = false
+    el('login').href = 'https://github.com/login?return_to=' + encodeURIComponent(repo + '/releases/latest')
+  }
+  if (pair) showPair(id, pair)
+  if (!wifi && !pair) {
+    const home = new URL(location.href)
+    home.search = ''
+    home.hash = ''
+    el('change').href = home.href
+    el('change').hidden = false
+  }
+  el('product').hidden = false
+}
+window.addEventListener('hashchange', () => location.reload())
+start()
 </script>
+</body>
 </html>
